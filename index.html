@@ -68,7 +68,9 @@ nav [aria-current=page]{color:var(--redink);font-weight:600}
 .plates i{font-style:normal;font-weight:600;border-radius:5px;padding:4px 7px;border:1px solid #0003}
 dialog{border:0;border-radius:14px;background:var(--bg);color:var(--ink);width:min(560px,calc(100vw - 24px));max-height:88dvh;overflow:auto;padding:20px 18px}
 dialog::backdrop{background:#000a}
-dialog h2{margin:0 0 12px}dialog .foot{display:flex;gap:8px;margin-top:20px}dialog .foot>*{flex:1}
+dialog h2{margin:0 0 12px}
+dialog[data-ph]{text-align:center;padding-block:28px}dialog[data-ph=halt]{background:var(--red);color:#fff}dialog[data-ph=locker]{background:var(--gold);color:#18191b}
+#hoT{font-size:min(48vw,230px);line-height:1;font-variant-numeric:tabular-nums}#hoP{font-size:34px}dialog[data-ph] .big{background:#fff;color:#18191b;border-color:#18191b}dialog .foot{display:flex;gap:8px;margin-top:20px}dialog .foot>*{flex:1}
 .form{display:grid;gap:14px}
 .bar{display:grid;grid-template-columns:96px minmax(0,1fr) 30px;gap:10px;align-items:center;margin:7px 0}
 .bar span{height:18px;background:var(--soft);display:block}.bar span i{display:block;height:100%;background:var(--red)}
@@ -95,7 +97,7 @@ ol.st{padding-left:20px;margin:10px 0}ol.st li{margin:6px 0}
 <input type="file" id="file" accept=".json,application/json" hidden>
 <script>
 {
-/* ---------- Übungen: id, Name, Muskel, Gerät, Schritte, häufiger Fehler, Einheit (s = Sekunden), Vorgabe "Sätze min-max Pause" ---------- */
+/* ---------- Übungen: id, Name, Muskel, Gerät, Schritte, häufiger Fehler, Einheit (s = Sekunden), Vorgabe "Sätze min-max Pause", Takt "halten/locker" je Wdh. ---------- */
 const EX=[
 ['bank','Bankdrücken','Brust','Langhantel','Schulterblätter zusammenziehen, Füße fest am Boden.|Stange kontrolliert zur unteren Brust senken.|Kraftvoll hochdrücken, die Schulterblätter bleiben hinten.','Ellbogen ganz nach außen. Besser etwa 45 bis 70 Grad zum Körper.'],
 ['schraeg','Schrägbankdrücken','Brust','Kurzhantel','Bank auf etwa 30 Grad stellen.|Hanteln seitlich zur oberen Brust senken.|Nach oben drücken, ohne sie zusammenzuschlagen.','Bank zu steil. Dann arbeiten vor allem die Schultern.'],
@@ -152,8 +154,8 @@ const EX=[
 ['irband','Innenrotation mit Band','Rotatoren','Widerstandsband','Ellbogen 90 Grad gebeugt am Körper, Band auf Ellbogenhöhe.|Unterarm langsam zum Bauch drehen.|Kontrolliert zurück. Je Seite einen Satz.','Mit dem Oberkörper mitdrehen.','','3 12-15 60'],
 ['ariso','Außenrotation halten','Rotatoren','Körpergewicht','Ellbogen 90 Grad gebeugt am Körper, Handrücken an der Wand.|Nach außen gegen die Wand drücken, ohne Bewegung.|Spannung langsam aufbauen und lösen. Je Seite einen Satz.','Schulter hochziehen und Luft anhalten.','s','4 20-45 60'],
 ['iriso','Innenrotation halten','Rotatoren','Körpergewicht','Ellbogen 90 Grad gebeugt am Körper, Handfläche am Türrahmen.|Nach innen gegen den Rahmen drücken, ohne Bewegung.|Spannung langsam aufbauen und lösen. Je Seite einen Satz.','Schulter hochziehen und Luft anhalten.','s','4 20-45 60'],
-['sehnea','Sehnentraining Achillessehne','Waden','Maschine','Wadenmaschine so schwer laden, dass du sie gerade nicht oder kaum bewegst, Sprunggelenk etwa 90 Grad.|Gut aufwärmen, dann Spannung zügig, aber ohne Ruck aufbauen.|3 Sekunden halten, 3 Sekunden locker lassen, 4 Wiederholungen. Nahe an die Maximalkraft gehen, etwa 8 bis 9 von 10.','Zu locker anspannen oder ruckartig loslegen. Bei Schmerzen Belastung senken und abklären lassen.','','5 4-4 120'],
-['sehnep','Sehnentraining Patellasehne','Quadrizeps','Maschine','Beinstrecker so schwer laden, dass du ihn gerade nicht oder kaum bewegst, Knie deutlich gebeugt.|Gut aufwärmen, dann Spannung zügig, aber ohne Ruck aufbauen.|3 Sekunden halten, 3 Sekunden locker lassen, 4 Wiederholungen. Nahe an die Maximalkraft gehen, etwa 8 bis 9 von 10.','Zu locker anspannen oder ruckartig loslegen. Bei Schmerzen Belastung senken und abklären lassen.','','5 4-4 120'],
+['sehnea','Sehnentraining Achillessehne','Waden','Maschine','Wadenmaschine so schwer laden, dass du sie gerade nicht oder kaum bewegst, Sprunggelenk etwa 90 Grad.|Gut aufwärmen, dann Spannung zügig, aber ohne Ruck aufbauen.|3 Sekunden halten, 3 Sekunden locker lassen, 4 Wiederholungen. Nahe an die Maximalkraft gehen, etwa 8 bis 9 von 10.','Zu locker anspannen oder ruckartig loslegen. Bei Schmerzen Belastung senken und abklären lassen.','','5 4-4 120','3/3'],
+['sehnep','Sehnentraining Patellasehne','Quadrizeps','Maschine','Beinstrecker so schwer laden, dass du ihn gerade nicht oder kaum bewegst, Knie deutlich gebeugt.|Gut aufwärmen, dann Spannung zügig, aber ohne Ruck aufbauen.|3 Sekunden halten, 3 Sekunden locker lassen, 4 Wiederholungen. Nahe an die Maximalkraft gehen, etwa 8 bis 9 von 10.','Zu locker anspannen oder ruckartig loslegen. Bei Schmerzen Belastung senken und abklären lassen.','','5 4-4 120','3/3'],
 ['wadeniso','Wadenheben halten','Waden','Körpergewicht','Auf die Fußballen stellen, bei Bedarf an der Wand abstützen.|Fersen auf halber Höhe ruhig halten.|Schwerer wird es einbeinig oder mit Zusatzgewicht.','Fersen sinken langsam ab.','s','4 30-45 90'],
 ['streckiso','Beinstrecker halten','Quadrizeps','Maschine','Beine anheben und bei etwa 60 Grad Kniebeugung stoppen.|Position ruhig halten, weiteratmen.|Kontrolliert absenken.','Das Gesäß hebt vom Sitz ab.','s','4 30-45 120'],
 ['wandsitz','Wandsitz','Quadrizeps','Körpergewicht','Rücken an die Wand, Füße etwa zwei Fußlängen davor.|So tief gehen, wie es angenehm bleibt, höchstens bis 90 Grad.|Ruhig halten und weiteratmen.','Mit den Händen auf den Oberschenkeln abstützen.','s','4 30-45 90'],
@@ -201,6 +203,7 @@ const fromYmd=(s,base)=>{const [y,m,t]=s.split('-').map(Number),b=new Date(base|
 const dshort=t=>new Date(t).toLocaleDateString('de-AT',{weekday:'short',day:'numeric',month:'short'});
 const monday=t=>{const d=new Date(t);d.setHours(0,0,0,0);d.setDate(d.getDate()-(d.getDay()+6)%7);return d};
 const clock=s=>{s=Math.max(0,Math.round(s));const h=Math.floor(s/3600);return (h?h+':'+p2(Math.floor(s%3600/60)):Math.floor(s/60))+':'+p2(s%60)};
+const span=x=>+x.lo===+x.hi?String(x.lo):x.lo+'–'+x.hi;
 const mins=l=>Math.max(1,Math.round((l.end-l.start)/6e4));
 const setTxt=(s,u)=>(s.kg?de(s.kg)+' kg × ':'')+de(s.reps)+(u?' s':'');
 const mkPlan=k=>({name:T[k][0],days:Object.entries(T[k][2]).map(([name,s],i)=>({id:k+i,name,items:s.split(',').map(x=>{const [ex,sets,r,rest]=x.split(' '),[lo,hi]=r.split('-');return{ex,sets:+sets,lo:+lo,hi:+hi,rest:+rest}})}))});
@@ -218,7 +221,7 @@ let S=load();
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));$('warn').hidden=true}catch(e){$('warn').hidden=false}};
 
 /* ---------- Auswertung ---------- */
-const BASE=EX.map(([id,name,m,g,st,f,u,d])=>({id,name,m,g,st:st.split('|'),f,u,d}));
+const BASE=EX.map(([id,name,m,g,st,f,u,d,h])=>({id,name,m,g,st:st.split('|'),f,u,d,h}));
 /* Startwerte, wenn eine Übung neu in Plan oder Training kommt */
 const dose=ex=>{const e=X(ex),[sets,r,rest]=(e.d||(e.u?'3 20-45 60':'3 8-12 90')).split(' '),[lo,hi]=r.split('-');return{ex,sets:+sets,lo:+lo,hi:+hi,rest:+rest}};
 const exs=()=>BASE.concat(S.custom);
@@ -249,10 +252,10 @@ const plates=kg=>{if(kg<20)return kg?'<span class="mute">Leichter als die 20-kg-
 const setRows=(it,i,pre)=>{const e=X(it.ex);return `<div class="set h"><span>Satz</span><span>${e.g==='Kurzhantel'?'kg je Hantel':e.g==='Körpergewicht'?'Zusatz-kg':e.g==='Widerstandsband'?'Band-kg':'kg'}</span><span>${e.u==='s'?'Sekunden':'Wdh.'}</span><span></span></div>`+
   it.sets.map((s,k)=>`<div class="set ${s.done?'d':''}" id="${pre}${i}-${k}"><span class="num">${k+1}</span>
   <input id="${pre}k${i}-${k}" inputmode="decimal" autocomplete="off" aria-label="Gewicht Satz ${k+1}" data-f="${pre},${i},${k},kg" value="${esc(s.kg)}" placeholder="0">
-  <input id="${pre}r${i}-${k}" inputmode="numeric" autocomplete="off" aria-label="${e.u==='s'?'Sekunden':'Wiederholungen'} Satz ${k+1}" data-f="${pre},${i},${k},reps" value="${esc(s.reps)}" placeholder="${it.lo?esc(it.lo+'–'+it.hi):''}">
+  <input id="${pre}r${i}-${k}" inputmode="numeric" autocomplete="off" aria-label="${e.u==='s'?'Sekunden':'Wiederholungen'} Satz ${k+1}" data-f="${pre},${i},${k},reps" value="${esc(s.reps)}" placeholder="${it.lo?esc(span(it)):''}">
   ${pre==='L'?`<button class="ck" data-a="tick" data-i="${i}" data-k="${k}" aria-pressed="${!!s.done}" aria-label="Satz ${k+1} erledigt">${CK}</button>`:`<button class="ck" data-a="edDel" data-i="${i}" data-k="${k}" aria-label="Satz ${k+1} entfernen">×</button>`}</div>`).join('')};
 const logRow=l=>`<li><button class="it" data-a="openLog" data-id="${esc(l.id)}"><span><b>${esc(l.type==='kraft'?l.name:l.sport)}</b><span class="mute">${dshort(l.start)}</span></span><span class="r mute">${l.type==='kraft'?l.items.reduce((a,i)=>a+i.sets.length,0)+' Sätze<br>'+mins(l)+' min':(l.km?de(l.km)+' km<br>':'')+de(l.min,0)+' min'}</span></button></li>`;
-const itemR=x=>`<span class="r">${esc(x.sets)} × ${esc(x.lo)}–${esc(x.hi)}${X(x.ex).u?' s':''}</span>`;
+const itemR=x=>`<span class="r">${esc(x.sets)} × ${esc(span(x))}${X(x.ex).u?' s':''}</span>`;
 
 /* ---------- Ansichten ---------- */
 const TABS=[['heute','Training','M3 12h2M19 12h2M6 7v10M9 5v14M15 5v14M18 7v10M9 12h6'],['plan','Plan','M5 4h14v17H5zM9 9h6M9 13h6M9 17h3'],['werte','Fortschritt','M4 20V4M4 20h16M8 15l4-5 3 3 5-7'],['wissen','Übungen','M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1zM12 6v14']];
@@ -274,9 +277,9 @@ heute(){
   <h2>Ausdauer</h2>${S.cw?`<div class="empty"><div class="num" style="font-size:44px;margin-bottom:12px" id="cwT">${clock((Date.now()-S.cw)/1e3)}</div><button class="big" data-a="cwStop">Stoppen und eintragen</button></div>`:'<div class="row"><button class="g" data-a="cardio">Einheit eintragen</button><button class="g" data-a="cwStart">Stoppuhr starten</button></div>'}
   ${S.logs.length?`<h2>Zuletzt</h2><ul class="list">${logs().slice(0,4).map(logRow).join('')}</ul>`:''}</div>`},
 live(){const l=S.live;return `<section class="hero"><div class="wrap"><h1>${esc(l.name)}</h1><p><span id="liveT">${clock((Date.now()-l.start)/1e3)}</span> · <span id="liveS">${liveCount()}</span></p></div></section><div class="wrap">
-  ${l.items.map((it,i)=>{const e=X(it.ex);return `<section class="ex"><header><div><h3>${esc(e.name)}</h3><p class="mute">Ziel ${esc(it.lo)}–${esc(it.hi)} ${e.u?'Sekunden':'Wdh.'}, ${clock(it.rest)} Pause</p></div><button data-a="exMenu" data-i="${i}" aria-label="Optionen für ${esc(e.name)}">Mehr</button></header>
+  ${l.items.map((it,i)=>{const e=X(it.ex);return `<section class="ex"><header><div><h3>${esc(e.name)}</h3><p class="mute">Ziel ${esc(span(it))} ${e.u?'Sekunden':'Wdh.'}, ${clock(it.rest)} Pause</p></div><button data-a="exMenu" data-i="${i}" aria-label="Optionen für ${esc(e.name)}">Mehr</button></header>
   ${it.hint?`<p class="mute">${esc(it.hint)}</p>`:''}${setRows(it,i,'L')}${e.g==='Langhantel'?`<div class="plates" id="pl${i}">${plates(curKg(it))}</div>`:''}
-  <button class="plain" data-a="addSet" data-i="${i}">+ Satz</button></section>`}).join('')}
+  <div class="row" style="margin-top:10px">${e.u==='s'||e.h?`<button class="g" data-a="hold" data-i="${i}">${e.h?'Takt-Timer starten':'Halte-Timer starten'}</button>`:''}<button class="plain" data-a="addSet" data-i="${i}">+ Satz</button></div></section>`}).join('')}
   <button data-a="liveAdd" style="width:100%">Übung hinzufügen</button>
   <label style="margin:18px 0" for="note">Notiz<textarea id="note" data-f="N">${esc(l.note)}</textarea></label>
   <button class="big" data-a="finish">Training beenden</button><button class="plain danger" data-a="discard" style="width:100%;margin-top:8px">Verwerfen</button></div>`},
@@ -323,7 +326,7 @@ const render=()=>{$('app').innerHTML=V[tab]();$('nav').innerHTML=TABS.map(([k,n,
 
 /* ---------- Dialog, Meldung, Timer ---------- */
 const D=$('dlg');
-const dlg=h=>{D.innerHTML=h;if(!D.open)D.showModal();D.scrollTop=0};
+const dlg=h=>{delete D.dataset.ph;D.innerHTML=h;if(!D.open)D.showModal();D.scrollTop=0};
 const shut=()=>{if(D.open)D.close()};
 let askFn=null,toastT,undoFn=null,ac=null,wl=null;
 const foot=(b,a='askOk')=>`<div class="foot"><button data-a="shut">Abbrechen</button><button class="big" data-a="${a}">${esc(b)}</button></div>`;
@@ -336,6 +339,19 @@ const beep=()=>{if(navigator.vibrate)navigator.vibrate([200,100,200]);if(!S.soun
 const wake=async()=>{try{if(S.live&&!document.hidden&&navigator.wakeLock&&!wl){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null})}else if(!S.live&&wl)await wl.release()}catch(e){wl=null}};
 const tick=()=>{const l=S.live,now=Date.now();if(l&&$('liveT'))$('liveT').textContent=clock((now-l.start)/1e3);if(S.cw&&$('cwT'))$('cwT').textContent=clock((now-S.cw)/1e3);
   if(l?.restEnd){const r=(l.restEnd-now)/1e3;if(r<=0){l.restEnd=null;save();if(r>-5){beep();toast('Pause vorbei, nächster Satz')}}else $('restT').textContent=clock(Math.ceil(r))}$('rest').hidden=!l?.restEnd};
+
+/* ---------- Halte-Timer: n Wiederholungen mit on Sekunden halten und off Sekunden locker ---------- */
+let HO=null;
+const tone=f=>{if(navigator.vibrate)navigator.vibrate(f>800?250:[80,60,80]);if(!S.sound||!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.value=.3;o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.25)};
+const holdEnd=v=>{const h=HO;HO=null;shut();if(!v)return;const x=h.it.sets[h.k];x.reps=String(v);$(`Lr${h.i}-${h.k}`).value=x.reps;if(!x.done)A.tick({i:h.i,k:h.k})};
+const holdTick=()=>{const h=HO;if(!h)return;if(S.live?.items[h.i]!==h.it){HO=null;shut();return}
+  const t=(Date.now()-h.t0)/1e3,c=h.on+h.off,rep=t<0?1:Math.floor(t/c)+1,x=t<0?0:t%c;
+  if(rep>h.n||(t>=0&&rep===h.n&&x>=h.on)){beep();return holdEnd(h.sec?h.on:h.n)}
+  const ph=t<0?'bereit':x<h.on?'halt':'locker';
+  if(h.ph!==ph+rep){h.ph=ph+rep;D.dataset.ph=ph;if(t>=0)tone(ph==='halt'?988:587);$('hoP').textContent={bereit:'Bereit machen',halt:'Halten',locker:'Locker lassen'}[ph];$('hoR').textContent=h.sec?`Ziel ${h.on} Sekunden`:`Wiederholung ${rep} von ${h.n}`}
+  $('hoT').textContent=Math.ceil(t<0?-t:ph==='halt'?h.on-x:c-x)};
+setInterval(holdTick,100);
+D.addEventListener('close',()=>{if(D.open)return;HO=null;delete D.dataset.ph});
 
 /* ---------- Formulare ---------- */
 const opts=(a,v)=>a.map(x=>`<option ${x===v?'selected':''}>${esc(x)}</option>`).join('');
@@ -357,6 +373,11 @@ start(d){audio();const day=P().days[+d.k];S.live={plan:S.active,day:day.id,name:
 tick(d){audio();const it=S.live.items[+d.i],s=it.sets[+d.k];if(!s.done&&!num(s.reps)){toast(X(it.ex).u?'Bitte zuerst die Sekunden eintragen':'Bitte zuerst die Wiederholungen eintragen');$(`Lr${d.i}-${d.k}`).focus();return}
   s.done=!s.done;if(s.done){S.live.lastDone=Date.now();S.live.restEnd=Date.now()+num(it.rest)*1e3;const n=it.sets[+d.k+1];if(n&&!n.done&&!n.kg&&s.kg){n.kg=s.kg;$(`Lk${d.i}-${+d.k+1}`).value=n.kg}}else S.live.restEnd=null;
   save();const r=$(`L${d.i}-${d.k}`);r.classList.toggle('d',s.done);r.querySelector('.ck').setAttribute('aria-pressed',s.done);$('liveS').textContent=liveCount();if($('pl'+d.i))$('pl'+d.i).innerHTML=plates(curKg(it));tick()},
+hold(d){audio();const i=+d.i,it=S.live.items[i],k=it.sets.findIndex(s=>!s.done),e=X(it.ex);if(k<0){toast('Alle Sätze sind erledigt');return}
+  const v=Math.round(num(it.sets[k].reps))||it.lo,[on,off]=e.h?e.h.split('/').map(Number):[v,0];S.live.restEnd=null;save();tick();
+  dlg(`<h3>${esc(e.name)}</h3><p>Satz ${k+1} von ${it.sets.length}</p><div class="num" id="hoP" style="margin-top:18px" role="status"></div><div class="num" id="hoT" role="timer"></div><p id="hoR"></p><div class="foot"><button class="big" data-a="holdStop">Stopp</button></div>`);
+  HO={i,k,it,on,off,n:e.h?v:1,sec:!e.h,t0:Date.now()+5e3,ph:''};holdTick()},
+holdStop(){const h=HO;if(!h)return shut();const t=(Date.now()-h.t0)/1e3;holdEnd(t<0?0:h.sec?Math.floor(t):Math.floor((t+h.off)/(h.on+h.off)))},
 addSet(d){const it=S.live.items[+d.i],l=it.sets[it.sets.length-1];it.sets.push({kg:l?.kg||'',reps:l?.reps||'',done:false});save();render()},
 exMenu(d){const i=+d.i,it=S.live.items[i];dlg(`<h2>${esc(X(it.ex).name)}</h2><div class="form"><button data-a="info" data-id="${esc(it.ex)}">Ausführung ansehen</button><button data-a="liveSwap" data-i="${i}">Übung tauschen</button><button data-a="liveUp" data-i="${i}" ${i?'':'disabled'}>Nach oben</button><button data-a="liveUp" data-i="${i+1}" ${i<S.live.items.length-1?'':'disabled'}>Nach unten</button><button data-a="setPop" data-i="${i}" ${it.sets.length>1?'':'disabled'}>Letzten Satz entfernen</button><button class="danger" data-a="liveDel" data-i="${i}">Übung aus diesem Training entfernen</button><button data-a="shut">Schließen</button></div>`)},
 liveSwap(d){picker(id=>undoable('Übung getauscht',()=>{const o=S.live.items[+d.i],same=!X(id).u===!X(o.ex).u&&!X(id).d;S.live.items[+d.i]=liveItem(same?{ex:id,sets:o.sets.length,lo:o.lo,hi:o.hi,rest:o.rest}:dose(id))}))},
