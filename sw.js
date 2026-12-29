@@ -1,5 +1,5 @@
 // Offline-Speicher: Bei Änderungen an der App die Versionsnummer erhöhen.
-const C = 'training-v11';
+const C = 'training-v12';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'logo-192.png', 'logo-512.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(C).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(
