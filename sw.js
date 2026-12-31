@@ -1,5 +1,5 @@
 // Offline-Speicher: Bei Änderungen an der App die Versionsnummer erhöhen.
-const C = 'training-v14';
+const C = 'training-v15';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'logo-192.png', 'logo-512.png', 'badge.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(C).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(
@@ -27,7 +27,7 @@ const show = async (end, text, test) => {
   const w = await clients.matchAll({ type: 'window', includeUncontrolled: true });
   if (w.some(c => c.visibilityState === 'visible')) return;
   if ((await shown()).some(n => n.data?.end === end)) return;
-  await self.registration.showNotification(test ? 'Test: Pause vorbei' : 'Pause vorbei, nächster Satz', {
+  await self.registration.showNotification(test ? 'Test: Pause vorbei' : 'Pause vorbei', {
     body: text, tag: 'pause', renotify: true, vibrate: [200, 100, 200, 100, 200], icon: 'logo-192.png', badge: 'badge.png', lang: 'de', data: { end }
   });
 };
